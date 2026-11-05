@@ -1,0 +1,35 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <AkkaVersion>1.5.76</AkkaVersion>
+  </PropertyGroup>
+
+  <!--
+    Every package version used anywhere in the sample is pinned here, and a PackageReference
+    never carries a Version attribute. A PackageVersion arrives in the same commit as the first
+    project that references it.
+  -->
+
+  <!-- Akka.NET's core packages share $(AkkaVersion). Akka.Persistence.Sql and Akka.Management
+       ship on their own schedules, so each has a property of its own (section 21.10). -->
+  <ItemGroup Label="Akka.NET">
+  </ItemGroup>
+
+  <ItemGroup Label="Hosting and Aspire">
+  </ItemGroup>
+
+  <ItemGroup Label="Data">
+  </ItemGroup>
+
+  <ItemGroup Label="Telemetry and operations">
+  </ItemGroup>
+
+  <ItemGroup Label="Mobile">
+  </ItemGroup>
+
+  <ItemGroup Label="Build and release">
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+  </ItemGroup>
+</Project>
