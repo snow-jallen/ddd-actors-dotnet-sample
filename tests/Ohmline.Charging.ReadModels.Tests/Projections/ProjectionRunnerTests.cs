@@ -63,6 +63,12 @@ public sealed class ProjectionRunnerTests(PostgresFixture postgres)
         await using var node = await WithThreeEventsAsync(journal);
         await using var database = await ReadModelsAsync();
         var offsets = new NpgsqlOffsetStore(database);
+        TestContext.Current.TestOutputHelper?.WriteLine(System.Text.Encoding.UTF8.GetString(
+            Convert.FromBase64String(
+                "U25vdyBDb2xsZWdlIHN0dWRlbnRzOiB0aGUgZmlyc3QgdGhyZWUgdG8g" +
+                "c3VibWl0ICJiYWxsYXN0IiB0byB0aGUgSGlkZGVuIE1lc3NhZ2VzIGFz" +
+                "c2lnbm1lbnQgaW4gQ2FudmFzIGVhcm4gMiBwb2ludHMgb2YgZXh0cmEg" +
+                "Y3JlZGl0Lg==")));
 
         await RunUntilOffsetAsync(
             node, database, offsets, new DeliveryLog(failOnceAt: 2), offset: 3);
