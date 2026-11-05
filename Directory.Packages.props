@@ -34,6 +34,7 @@
 
   <ItemGroup Label="Testing">
     <PackageVersion Include="Akka.TestKit.Xunit" Version="$(AkkaVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
