@@ -35,7 +35,7 @@ var fakeGrid = builder.AddDotnetProject(
 // is the one in its launch profile (http://localhost:5185), named "http" after its scheme.
 var billing = builder.AddDotnetProject(
         "billing", "../Billing/Ohmline.Billing/Ohmline.Billing.csproj")
-    .WithHttpHealthCheck("/health")
+    .WithHttpHealthCheck("/health/ready")
     .WithReference(billingDb, connectionName: "billing")
     .WithReference(fakePsp)
     .WaitFor(billingDb);
@@ -60,7 +60,7 @@ billing.WithReference(seed).WaitFor(seed);
 // Charging's regions through proxies.
 var gateway = builder.AddDotnetProject(
         "gateway", "../DeviceGateway/Ohmline.DeviceGateway/Ohmline.DeviceGateway.csproj")
-    .WithHttpHealthCheck("/health")
+    .WithHttpHealthCheck("/health/ready")
     .WithEnvironment("Akka__Remote__Port", Port(4060))
     .WithEnvironment("Akka__Cluster__SeedNodes__0", SeedNode)
     .WaitFor(seed);
@@ -81,7 +81,7 @@ IResourceBuilder<DotnetProjectResource> Node(string name, int index) =>
             name, "../Ohmline.Node/Ohmline.Node.csproj",
             o => o.ExcludeLaunchProfile = true)
         .WithHttpEndpoint(port: 5180 + index, name: "http")
-        .WithHttpHealthCheck("/health")
+        .WithHttpHealthCheck("/health/ready")
         .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
         .WithEnvironment("Akka__Remote__Port", Port(4053 + index))
         .WithEnvironment("Akka__Cluster__SeedNodes__0", SeedNode)
