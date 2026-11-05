@@ -13,6 +13,7 @@
   <!-- Akka.NET's core packages share $(AkkaVersion). Akka.Persistence.Sql and Akka.Management
        ship on their own schedules, so each has a property of its own (section 21.10). -->
   <ItemGroup Label="Akka.NET">
+    <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Hosting and Aspire">
@@ -31,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Testing">
+    <PackageVersion Include="Akka.TestKit.Xunit" Version="$(AkkaVersion)" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
