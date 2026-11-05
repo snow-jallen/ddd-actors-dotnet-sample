@@ -2,6 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <AkkaVersion>1.5.76</AkkaVersion>
+    <AkkaPersistenceSqlVersion>1.5.73</AkkaPersistenceSqlVersion>
   </PropertyGroup>
 
   <!--
@@ -16,12 +17,16 @@
     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Hosting" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Persistence.Hosting" Version="$(AkkaVersion)" />
+    <!-- Not the deprecated Akka.Persistence.Sqlite/.PostgreSql/.SqlServer plugins. -->
+    <PackageVersion Include="Akka.Persistence.Sql.Hosting" Version="$(AkkaPersistenceSqlVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Hosting and Aspire">
   </ItemGroup>
 
   <ItemGroup Label="Data">
+    <!-- The .NET 11 release; it brings SQLitePCLRaw 3.0.5, which NuGet audit passes. -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup Label="Telemetry and operations">
