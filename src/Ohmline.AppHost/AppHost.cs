@@ -62,6 +62,7 @@ var gateway = builder.AddDotnetProject(
         "gateway", "../DeviceGateway/Ohmline.DeviceGateway/Ohmline.DeviceGateway.csproj")
     .WithHttpHealthCheck("/health/ready")
     .WithEnvironment("Akka__Remote__Port", Port(4060))
+    .WithEnvironment("PetabridgeCmd__Port", Port(9120))
     .WithEnvironment("Akka__Cluster__SeedNodes__0", SeedNode)
     .WaitFor(seed);
 
@@ -84,6 +85,8 @@ IResourceBuilder<DotnetProjectResource> Node(string name, int index) =>
         .WithHttpHealthCheck("/health/ready")
         .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
         .WithEnvironment("Akka__Remote__Port", Port(4053 + index))
+        // pbm on 127.0.0.1:9110 for the seed, 9111 and 9112 for the others (section 18.8).
+        .WithEnvironment("PetabridgeCmd__Port", Port(9110 + index))
         .WithEnvironment("Akka__Cluster__SeedNodes__0", SeedNode)
         .WithReference(ohmline)
         .WithReference(billing)
