@@ -24,9 +24,18 @@
   </ItemGroup>
 
   <ItemGroup Label="Hosting and Aspire">
+    <!-- The AppHost is a plain Microsoft.NET.Sdk project since Aspire 17: it references
+         Aspire.Hosting.AppHost, and Aspire.Hosting.Dotnet for AddDotnetProject. -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Data">
+    <!-- The PostgreSQL driver Akka.Persistence.Sql loads for ProviderName.PostgreSQL15. -->
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
     <!-- The .NET 11 release; it brings SQLitePCLRaw 3.0.5, which NuGet audit passes. -->
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
   </ItemGroup>
