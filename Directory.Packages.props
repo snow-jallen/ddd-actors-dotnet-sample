@@ -73,6 +73,8 @@
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <!-- The hub's .NET client: the integration tests now, the driver app from Chapter 19. -->
     <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.0" />
+    <!-- MetricCollector<T>: one instrument of one meter factory's meters (18.3). -->
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <!-- PostgreSQL 19 in a container, for the integration tests; Podman works with DOCKER_HOST. -->
