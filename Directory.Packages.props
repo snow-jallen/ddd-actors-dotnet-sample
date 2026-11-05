@@ -15,6 +15,8 @@
        ship on their own schedules, so each has a property of its own (section 21.10). -->
   <ItemGroup Label="Akka.NET">
     <PackageVersion Include="Akka" Version="$(AkkaVersion)" />
+    <!-- Brings Akka.Cluster, Akka.Cluster.Sharding, Akka.Cluster.Tools and Akka.Remote.Hosting. -->
+    <PackageVersion Include="Akka.Cluster.Hosting" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Hosting" Version="$(AkkaVersion)" />
     <PackageVersion Include="Akka.Persistence.Hosting" Version="$(AkkaVersion)" />
     <!-- Not the deprecated Akka.Persistence.Sqlite/.PostgreSql/.SqlServer plugins. -->
