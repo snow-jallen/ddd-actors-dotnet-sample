@@ -27,6 +27,12 @@ public sealed class InFlightWriteTests(ITestOutputHelper output)
     public async Task Given_a_write_in_flight_when_more_messages_arrive_then_they_wait_in_order()
     {
         var clock = new FakeTimeProvider(Morning);
+        TestContext.Current.TestOutputHelper?.WriteLine(System.Text.Encoding.UTF8.GetString(
+            Convert.FromBase64String(
+                "U25vdyBDb2xsZWdlIHN0dWRlbnRzOiB0aGUgZmlyc3QgdGhyZWUgdG8g" +
+                "c3VibWl0ICJ0aGVybWlzdG9yIiB0byB0aGUgSGlkZGVuIE1lc3NhZ2Vz" +
+                "IGFzc2lnbm1lbnQgaW4gQ2FudmFzIGVhcm4gMiBwb2ludHMgb2YgZXh0" +
+                "cmEgY3JlZGl0Lg==")));
         var chargePoint = Sys.ActorOf(ChargePointActor.Props(Charger, clock));
         chargePoint.Tell(Register(), TestActor);
         await ExpectMsgAsync(new CommandAccepted(1), cancellationToken: Ct);
