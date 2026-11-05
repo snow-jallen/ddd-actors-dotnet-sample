@@ -40,6 +40,8 @@
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <!-- The .NET 11 release; it brings SQLitePCLRaw 3.0.5, which NuGet audit passes. -->
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <!-- The migrator that owns the schema of Ohmline's databases (section 20.8). -->
+    <PackageVersion Include="dbup-postgresql" Version="7.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Telemetry and operations">
