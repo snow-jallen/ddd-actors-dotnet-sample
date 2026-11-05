@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Ohmline on a laptop: PostgreSQL 19 in a container and three replicas of the node, which
-    form one cluster, with the Aspire dashboard. Run it with "aspire run" in this folder, or
-    with "dotnet run" and this project (Podman or Docker must be running).
+    Ohmline on a laptop: PostgreSQL 19 in a container, three replicas of the node, which form
+    one cluster, Billing and the TallyPay stand-in, with the Aspire dashboard. Run it with
+    "aspire run" in this folder, or with "dotnet run" and this project (Podman or Docker must
+    be running).
   -->
 
   <PropertyGroup>
