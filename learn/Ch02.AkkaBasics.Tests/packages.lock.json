@@ -4,23 +4,23 @@
     "net11.0": {
       "Akka": {
         "type": "Direct",
-        "requested": "[1.5.76, )",
-        "resolved": "1.5.76",
-        "contentHash": "X4f35xuaAG6nwJVxlu/wQJk/MaxfFUdugATdPRMtniijlCyzzjGrq5VDXoWskC5RIbpB5viQbHwO2mVDhiMTQA==",
+        "requested": "[1.6.0-beta5, )",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "+l8SkDtjPUky6ShYXEVNS5xkTB/sPGGrCDUmNGOaCPxAmbu2zPEeqMFrFNF+Hu0ZsMnETw4NS+u3jtt1OM132w==",
         "dependencies": {
           "Akka.Analyzers": "0.3.3",
-          "Microsoft.Extensions.ObjectPool": "6.0.36",
+          "Microsoft.Extensions.ObjectPool": "10.0.0",
           "Newtonsoft.Json": "13.0.1",
           "System.Configuration.ConfigurationManager": "6.0.1"
         }
       },
       "Akka.TestKit.Xunit": {
         "type": "Direct",
-        "requested": "[1.5.76, )",
-        "resolved": "1.5.76",
-        "contentHash": "MWlEvz3y9okI67LexIOhIAY4Khc/n3WE3F0PQ4JGO15IAXogDr/VBvnIWRISXV4mX0Bkz5TwFZQ0Tz7bCQ1CeA==",
+        "requested": "[1.6.0-beta5, )",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "VDo0MWzC5YsRivAKwpadVHsXjOcYEPmwOGdGDBPB83w/RemxVKD2U9RHXEGMfsXSMBzAR5za5z0bRtsc9iAzbQ==",
         "dependencies": {
-          "Akka.TestKit": "1.5.76",
+          "Akka.TestKit": "1.6.0-beta5",
           "xunit.v3.assert": "3.2.2",
           "xunit.v3.extensibility.core": "3.2.2"
         }
@@ -57,10 +57,10 @@
       },
       "Akka.TestKit": {
         "type": "Transitive",
-        "resolved": "1.5.76",
-        "contentHash": "ua/cIu1cCxlmZHUDSsWdx18I97gl2muDbs1HjSdx05o3gXe0YsXGjXWn80wxQDCpPgCRjP1yC1lsHsusLwAi9w==",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "TH697wFSzgasXOB5y1WWV+ZpE94+h88Oj77hma81yA/gSeJrY0AGilGRxoz2ZBHj+ineTNzJAo8MSietgEsa+g==",
         "dependencies": {
-          "Akka": "1.5.76",
+          "Akka": "1.6.0-beta5",
           "Nito.AsyncEx.Context": "5.1.2",
           "Nito.AsyncEx.Coordination": "5.1.2"
         }
@@ -91,8 +91,8 @@
       },
       "Microsoft.Extensions.ObjectPool": {
         "type": "Transitive",
-        "resolved": "6.0.36",
-        "contentHash": "WHwL2Src2pAiLGEmzq6htW+jeKIkrifT3Q6nZROY6EG8EbSGli//XpAh9WpITRsTda3VVUBegvc2QdBWyNn+zg=="
+        "resolved": "10.0.0",
+        "contentHash": "bpeCq0IYmVLACyEUMzFIOQX+zZUElG1t+nu1lSxthe7B+1oNYking7b91305+jNB6iwojp9fqTY9O+Nh7ULQxg=="
       },
       "Microsoft.Testing.Extensions.Telemetry": {
         "type": "Transitive",

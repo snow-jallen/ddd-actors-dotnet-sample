@@ -70,7 +70,10 @@ named after its base type.
 - Only switch expressions are checked. Switch statements over these types are not, so the
   sample uses switch expressions for decision tables.
 - Revisit this decision when Akka.NET 1.6 ships: its `Akka.Serialization.V2` (1.6.0-beta5)
-  round-trips union fields, which may allow unions in some messages (Chapter 21).
+  round-trips union fields and closed hierarchies, which may allow unions as fields of some
+  messages (Chapter 21). 1.6.0-beta5 refuses a union as the message itself (AKKASG051);
+  1.6.0-beta6 accepts one (akkadotnet/akka.net#8908), which would reopen the rule against
+  telling a union.
 
 ## References
 

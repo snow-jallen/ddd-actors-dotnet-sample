@@ -46,28 +46,28 @@
       },
       "Akka.Persistence": {
         "type": "Transitive",
-        "resolved": "1.5.76",
-        "contentHash": "Avzh0Rk3mSLJsp2J83fjUWKZ+0x1zQoPDWh+NJ8ElR1MOChnIix8oJ6WyBe67EGlSIcbsw+eJ0Fah58YMqAnZw==",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "PEGFLi76klosJASNIocFUxe28rIGCXB2c4B8w7Pzseg3bHLuSt+wrkl6cS4LAjEi0k8BCSd9nxUiyA5Q/iW7gw==",
         "dependencies": {
-          "Akka": "1.5.76",
-          "Google.Protobuf": "3.26.1"
+          "Akka": "1.6.0-beta5",
+          "Google.Protobuf": "3.36.2"
         }
       },
       "Akka.Persistence.TestKit": {
         "type": "Transitive",
-        "resolved": "1.5.76",
-        "contentHash": "KpjdhsSleFNefIXuNRwzDzSnx4QMy167rtPp8R+7r/LCxO04ht1AxFBt1F/zKz/6ATY+vybNWDsLs2x2zVud3Q==",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "dD2L4IQsI/B4Aai6e0x9QGMp7WJ9PSvrVEvgsZx6PBx3rtGxLujk5NjB7/3zF74Vsi9yj+l+//m8OiPBK0BDsQ==",
         "dependencies": {
-          "Akka.Persistence": "1.5.76",
-          "Akka.TestKit": "1.5.76"
+          "Akka.Persistence": "1.6.0-beta5",
+          "Akka.TestKit": "1.6.0-beta5"
         }
       },
       "Akka.TestKit": {
         "type": "Transitive",
-        "resolved": "1.5.76",
-        "contentHash": "ua/cIu1cCxlmZHUDSsWdx18I97gl2muDbs1HjSdx05o3gXe0YsXGjXWn80wxQDCpPgCRjP1yC1lsHsusLwAi9w==",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "TH697wFSzgasXOB5y1WWV+ZpE94+h88Oj77hma81yA/gSeJrY0AGilGRxoz2ZBHj+ineTNzJAo8MSietgEsa+g==",
         "dependencies": {
-          "Akka": "1.5.76",
+          "Akka": "1.6.0-beta5",
           "Nito.AsyncEx.Context": "5.1.2",
           "Nito.AsyncEx.Coordination": "5.1.2"
         }
@@ -88,8 +88,8 @@
       },
       "Google.Protobuf": {
         "type": "Transitive",
-        "resolved": "3.26.1",
-        "contentHash": "CHZX8zXqhF/fdUtd+AYzew8T2HFkAoe5c7lbGxZY/qryAlQXckDvM5BfOJjXlMS7kyICqQTMszj4w1bX5uBJ/w=="
+        "resolved": "3.36.2",
+        "contentHash": "Ci1q1iJg74qAE5riTA2FbMS0wPbpruPQI/JQ9DrAsRo2VsSxgt1e/pmxGxgrci+pXJEgrSYg2vPl8rrStZkclQ=="
       },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",
@@ -103,8 +103,8 @@
       },
       "Microsoft.Extensions.ObjectPool": {
         "type": "Transitive",
-        "resolved": "6.0.36",
-        "contentHash": "WHwL2Src2pAiLGEmzq6htW+jeKIkrifT3Q6nZROY6EG8EbSGli//XpAh9WpITRsTda3VVUBegvc2QdBWyNn+zg=="
+        "resolved": "10.0.0",
+        "contentHash": "bpeCq0IYmVLACyEUMzFIOQX+zZUElG1t+nu1lSxthe7B+1oNYking7b91305+jNB6iwojp9fqTY9O+Nh7ULQxg=="
       },
       "Microsoft.Testing.Extensions.Telemetry": {
         "type": "Transitive",
@@ -316,8 +316,8 @@
       "ohmline.testing": {
         "type": "Project",
         "dependencies": {
-          "Akka": "[1.5.76, )",
-          "Akka.Persistence.TestKit.Xunit": "[1.5.76, )",
+          "Akka": "[1.6.0-beta5, )",
+          "Akka.Persistence.TestKit.Xunit": "[1.6.0-beta5, )",
           "CsCheck": "[5.0.2, )",
           "Ohmline.SharedKernel": "[1.0.0, )",
           "Shouldly": "[4.3.0, )"
@@ -325,34 +325,34 @@
       },
       "Akka": {
         "type": "CentralTransitive",
-        "requested": "[1.5.76, )",
-        "resolved": "1.5.76",
-        "contentHash": "X4f35xuaAG6nwJVxlu/wQJk/MaxfFUdugATdPRMtniijlCyzzjGrq5VDXoWskC5RIbpB5viQbHwO2mVDhiMTQA==",
+        "requested": "[1.6.0-beta5, )",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "+l8SkDtjPUky6ShYXEVNS5xkTB/sPGGrCDUmNGOaCPxAmbu2zPEeqMFrFNF+Hu0ZsMnETw4NS+u3jtt1OM132w==",
         "dependencies": {
           "Akka.Analyzers": "0.3.3",
-          "Microsoft.Extensions.ObjectPool": "6.0.36",
+          "Microsoft.Extensions.ObjectPool": "10.0.0",
           "Newtonsoft.Json": "13.0.1",
           "System.Configuration.ConfigurationManager": "6.0.1"
         }
       },
       "Akka.Persistence.TestKit.Xunit": {
         "type": "CentralTransitive",
-        "requested": "[1.5.76, )",
-        "resolved": "1.5.76",
-        "contentHash": "/5oL4hbykHiQZRIl/xFnq5f4RIkJUC66ZgQB7FsvFg7U9PlxYvrULG+B4rXXWgVnI2mAddQm9JCGhi+t8unkmA==",
+        "requested": "[1.6.0-beta5, )",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "oqK+o0+0RzYu8WX/1PLImQ6VRxArs5qGGhU2hbfJDmhw9phOJCsOeBE16FfZcqXizyCAJndpvwqO6vcav8S6ww==",
         "dependencies": {
-          "Akka.Persistence.TestKit": "1.5.76",
-          "Akka.TestKit": "1.5.76",
-          "Akka.TestKit.Xunit": "1.5.76"
+          "Akka.Persistence.TestKit": "1.6.0-beta5",
+          "Akka.TestKit": "1.6.0-beta5",
+          "Akka.TestKit.Xunit": "1.6.0-beta5"
         }
       },
       "Akka.TestKit.Xunit": {
         "type": "CentralTransitive",
-        "requested": "[1.5.76, )",
-        "resolved": "1.5.76",
-        "contentHash": "MWlEvz3y9okI67LexIOhIAY4Khc/n3WE3F0PQ4JGO15IAXogDr/VBvnIWRISXV4mX0Bkz5TwFZQ0Tz7bCQ1CeA==",
+        "requested": "[1.6.0-beta5, )",
+        "resolved": "1.6.0-beta5",
+        "contentHash": "VDo0MWzC5YsRivAKwpadVHsXjOcYEPmwOGdGDBPB83w/RemxVKD2U9RHXEGMfsXSMBzAR5za5z0bRtsc9iAzbQ==",
         "dependencies": {
-          "Akka.TestKit": "1.5.76",
+          "Akka.TestKit": "1.6.0-beta5",
           "xunit.v3.assert": "3.2.2",
           "xunit.v3.extensibility.core": "3.2.2"
         }
