@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The driver prototype's view models, tested without MAUI, an emulator or a server: the
+    server and Shell are fakes of the core's two ports (Interlude C, section C.6).
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="../IntC.DriverMvvm.Core/IntC.DriverMvvm.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<!-- The starting point, kept for comparison (section C.1): no route opens this page. -->
+<ContentPage
+  x:Class="IntC.DriverMvvm.App.Before.CodeBehindPage"
+  Title="Start charging">
+
+  <VerticalStackLayout Padding="16" Spacing="12">
+    <Entry x:Name="ConnectorEntry" Placeholder="Connector, such as OHM-SLC-0042/1" />
+    <Entry x:Name="SpendCapEntry" Text="40" Keyboard="Numeric" />
+    <Button x:Name="StartButton" Text="Start charging" Clicked="OnStartClicked" />
+    <Label x:Name="MessageLabel" />
+  </VerticalStackLayout>
+
+</ContentPage>

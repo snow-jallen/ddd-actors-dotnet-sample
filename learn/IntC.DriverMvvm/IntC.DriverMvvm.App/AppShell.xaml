@@ -1,0 +1,11 @@
+<Shell x:Class="IntC.DriverMvvm.App.AppShell"
+       xmlns:pages="clr-namespace:IntC.DriverMvvm.App.Pages"
+       xmlns:nav="clr-namespace:IntC.DriverMvvm.Core.Navigation;assembly=IntC.DriverMvvm.Core"
+       Title="Ohmline">
+
+  <!-- The root page. Start charging is not here: it is a route that Find a charger opens. -->
+  <ShellContent Title="Find a charger"
+                ContentTemplate="{DataTemplate pages:FindChargerPage}"
+                Route="{x:Static nav:Routes.FindCharger}" />
+
+</Shell>

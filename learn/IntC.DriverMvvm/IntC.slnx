@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="IntC.DriverMvvm.Core/IntC.DriverMvvm.Core.csproj" />
+  <Project Path="IntC.DriverMvvm.Core.Tests/IntC.DriverMvvm.Core.Tests.csproj" />
+  <Project Path="IntC.DriverMvvm.App/IntC.DriverMvvm.App.csproj" />
+</Solution>

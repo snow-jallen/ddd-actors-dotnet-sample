@@ -1,0 +1,10 @@
+<!-- Built only with -p:DemoCompileErrors=true (section C.3): the binding names a property
+     that StartChargingViewModel does not have, and x:DataType lets the build notice. -->
+<ContentPage
+  x:Class="IntC.DriverMvvm.App.Demos.MisspelledBindingPage"
+  xmlns:charging="clr-namespace:IntC.DriverMvvm.Core.Charging;assembly=IntC.DriverMvvm.Core"
+  x:DataType="charging:StartChargingViewModel">
+
+  <Entry Text="{Binding SpendCap}" />
+
+</ContentPage>
