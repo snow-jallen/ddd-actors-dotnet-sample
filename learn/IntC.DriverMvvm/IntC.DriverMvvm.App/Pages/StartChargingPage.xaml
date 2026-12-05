@@ -1,0 +1,23 @@
+<ContentPage
+  x:Class="IntC.DriverMvvm.App.Pages.StartChargingPage"
+  xmlns:charging="clr-namespace:IntC.DriverMvvm.Core.Charging;assembly=IntC.DriverMvvm.Core"
+  x:DataType="charging:StartChargingViewModel"
+  Title="Start charging">
+
+  <VerticalStackLayout Padding="16" Spacing="12">
+    <Label Text="{Binding Charger.ChargePointId}" FontSize="22" FontAttributes="Bold" />
+    <Label Text="{Binding Charger.SiteName}" />
+
+    <Picker Title="Connector"
+            ItemsSource="{Binding Connectors}"
+            SelectedItem="{Binding SelectedConnector}" />
+
+    <Label Text="Spend cap in USD (5 to 150)" />
+    <Entry Text="{Binding SpendCapText}" Keyboard="Numeric" />
+
+    <Button Text="Start charging" Command="{Binding StartChargingCommand}" />
+    <ActivityIndicator IsRunning="{Binding StartChargingCommand.IsRunning}" />
+    <Label Text="{Binding Message}" />
+  </VerticalStackLayout>
+
+</ContentPage>

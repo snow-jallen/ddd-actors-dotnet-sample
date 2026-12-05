@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    MSBuild uses only the nearest Directory.Build.props, so import learn/'s (which imports the
+    root's), then clear TargetFramework so the head's own TargetFrameworks apply, as
+    mobile/Directory.Build.props does for the driver app (section 19.4).
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)../../Directory.Build.props" />
+
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <!-- As in mobile/: incremental XAML hot reload can break builds after a checkout. -->
+    <EnableMauiIncrementalHotReload>false</EnableMauiIncrementalHotReload>
+  </PropertyGroup>
+</Project>

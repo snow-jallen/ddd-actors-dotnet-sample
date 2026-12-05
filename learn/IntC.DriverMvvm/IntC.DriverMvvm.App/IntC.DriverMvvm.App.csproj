@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The driver prototype's MAUI head (Interlude C): pages, Shell, wiring and two adapters. Its
+    logic is IntC.DriverMvvm.Core. Needs the maui-android workload, an Android SDK and a JDK.
+  -->
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>IntC.DriverMvvm.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ApplicationTitle>Ohmline prototype</ApplicationTitle>
+    <ApplicationId>example.ohmline.intc</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources/AppIcon/appicon.svg"
+              ForegroundFile="Resources/AppIcon/appiconfg.svg"
+              Color="#512BD4" />
+    <MauiSplashScreen Include="Resources/Splash/splash.svg" Color="#512BD4" BaseSize="128,128" />
+  </ItemGroup>
+
+  <!-- A page with a misspelled binding, built only to see the error (section C.3):
+       dotnet build ... -p:DemoCompileErrors=true -->
+  <ItemGroup Condition="'$(DemoCompileErrors)' != 'true'">
+    <MauiXaml Remove="Demos/**" />
+    <Compile Remove="Demos/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- No versions: the root Directory.Packages.props pins them. -->
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../IntC.DriverMvvm.Core/IntC.DriverMvvm.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The driver prototype's logic (Interlude C), as a plain net11.0 library: view models, the
+    nearby-charger model and two ports, IChargingApi and INavigator. No MAUI reference, so it
+    builds and is tested on any machine. The MAUI head, IntC.DriverMvvm.App, holds pages,
+    wiring and adapters only, the split of section 19.4.
+  -->
+
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Observable properties and commands, generated at compile time. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+</Project>
