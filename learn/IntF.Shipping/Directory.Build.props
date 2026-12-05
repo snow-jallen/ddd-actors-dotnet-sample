@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    MSBuild uses only the nearest Directory.Build.props, so import learn's, which imports the
+    root's: Nullable, warnings as errors, lock files and MinVer apply to this head too.
+  -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <!-- learn and the root set net11.0; the head sets its own TargetFrameworks. -->
+    <TargetFramework></TargetFramework>
+    <!-- As in mobile/Directory.Build.props (section 19.5's version note). -->
+    <EnableMauiIncrementalHotReload>false</EnableMauiIncrementalHotReload>
+  </PropertyGroup>
+</Project>

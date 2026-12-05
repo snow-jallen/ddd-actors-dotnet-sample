@@ -1,0 +1,45 @@
+<Project>
+
+  <!--
+    The two numbers a store reads (section F.3), written from MinVer's version as section 21.2
+    writes the cluster's app version. ApplicationDisplayVersion becomes android:versionName,
+    for people. ApplicationVersion becomes android:versionCode, which Google Play compares and
+    which must grow with every upload: MAJOR * 1,000,000 + MINOR * 1,000 + PATCH.
+  -->
+  <PropertyGroup>
+    <!-- Before the first vX.Y.Z tag, MinVer says 0.0.0-alpha.0.N, whose versionCode would be
+         0, which Android rejects. The app's first release is 1.0.0, so start there. -->
+    <MinVerMinimumMajorMinor>1.0</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <!--
+    A target, not properties: MinVer's properties exist only after MinVer's target has run, and
+    the Android targets copy both numbers early in the build, in _GetAndroidPackageName.
+  -->
+  <Target Name="OhmlineStoreVersion"
+          DependsOnTargets="MinVer"
+          BeforeTargets="_GetAndroidPackageName">
+    <PropertyGroup>
+      <_Release>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch)</_Release>
+      <_MajorPart>$([MSBuild]::Multiply($(MinVerMajor), 1000000))</_MajorPart>
+      <_MinorPart>$([MSBuild]::Multiply($(MinVerMinor), 1000))</_MinorPart>
+      <ApplicationVersion>$([MSBuild]::Add($(_MajorPart), $(_MinorPart)))</ApplicationVersion>
+      <ApplicationVersion
+        >$([MSBuild]::Add($(ApplicationVersion), $(MinVerPatch)))</ApplicationVersion>
+      <ApplicationDisplayVersion>$(_Release)</ApplicationDisplayVersion>
+      <ApplicationDisplayVersion Condition="'$(MinVerPreRelease)' != ''"
+        >$(_Release)-$(MinVerPreRelease)</ApplicationDisplayVersion>
+    </PropertyGroup>
+
+    <Error Condition="$(MinVerMajor) &gt; 2099 or $(MinVerMinor) &gt; 999
+                      or $(MinVerPatch) &gt; 999"
+           Text="$(_Release) does not fit MAJOR * 1,000,000 + MINOR * 1,000 + PATCH." />
+    <!-- A pre-release has the versionCode of the release that follows it, and Play accepts each
+         versionCode once. Only a vX.Y.Z tag is signed for the store. -->
+    <Error Condition="'$(AndroidKeyStore)' == 'true' and '$(MinVerPreRelease)' != ''"
+           Text="$(MinVerVersion) is a pre-release, and only a release is signed for the store." />
+    <Message Importance="normal"
+             Text="versionName $(ApplicationDisplayVersion), versionCode $(ApplicationVersion)" />
+  </Target>
+
+</Project>

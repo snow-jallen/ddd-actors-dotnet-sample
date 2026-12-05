@@ -1,0 +1,34 @@
+<Project>
+
+  <!--
+    Release signing with the upload key (section F.2). Nothing secret is in this file: the
+    keystore's path, the key's alias and both passwords come from environment variables, which
+    a developer sets in a shell and CI sets from its secrets. Without OHMLINE_UPLOAD_KEYSTORE,
+    a build is signed with the SDK's debug key, as before.
+  -->
+  <PropertyGroup Condition="'$(OHMLINE_UPLOAD_KEYSTORE)' != ''">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(OHMLINE_UPLOAD_KEYSTORE)</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>$(OHMLINE_UPLOAD_KEY_ALIAS)</AndroidSigningKeyAlias>
+    <!-- env: makes the signing step read the variable itself, so the password is not a
+         property value that a log or a binlog records. -->
+    <AndroidSigningStorePass>env:OHMLINE_UPLOAD_STORE_PASS</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:OHMLINE_UPLOAD_KEY_PASS</AndroidSigningKeyPass>
+    <!--
+      One format per signed build: the bundle for the store, unless the command line asks for
+      apk to sideload. With both, .NET for Android 37.2.31 makes the APK from the bundle with
+      bundletool and puts both passwords on its command line, where a binlog records them.
+    -->
+    <AndroidPackageFormats Condition="'$(AndroidPackageFormats)' == ''">aab</AndroidPackageFormats>
+  </PropertyGroup>
+
+  <Target Name="OhmlineCheckSigning"
+          BeforeTargets="BeforeBuild"
+          Condition="'$(AndroidKeyStore)' == 'true'">
+    <Error Condition="!Exists('$(AndroidSigningKeyStore)')"
+           Text="OHMLINE_UPLOAD_KEYSTORE is '$(AndroidSigningKeyStore)', which does not exist." />
+    <Error Condition="'$(AndroidSigningKeyAlias)' == ''"
+           Text="OHMLINE_UPLOAD_KEY_ALIAS is not set: the keystore needs the key's alias." />
+  </Target>
+
+</Project>

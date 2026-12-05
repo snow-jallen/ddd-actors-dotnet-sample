@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Interlude F's MAUI head: one page that shows its own version, so that a release build can be
+    signed, versioned and inspected. Android only, as in the course.
+  -->
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>IntF.Shipping.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ApplicationTitle>Ohmline Shipping</ApplicationTitle>
+    <ApplicationId>example.ohmline.shipping</ApplicationId>
+    <!-- No ApplicationDisplayVersion or ApplicationVersion here: StoreVersion.targets writes
+         both from MinVer's version (section F.3). -->
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <!--
+    Release builds shrink the Java side too (section F.1). R8 is off by default, and Google Play
+    expects shrinking, optimization and obfuscation of DEX code over 10 MB from February 2027.
+    Without R8 this one-page app has 17.6 MB of DEX.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidLinkTool>r8</AndroidLinkTool>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- No version: the root Directory.Packages.props pins it to the installed workload's. -->
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <!-- Release signing from the environment (F.2) and the store's version numbers (F.3). -->
+  <Import Project="Signing.targets" />
+  <Import Project="StoreVersion.targets" />
+
+</Project>
