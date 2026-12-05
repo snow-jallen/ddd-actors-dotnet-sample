@@ -262,6 +262,19 @@ Later chapters add branches next to `main`. None of them is ever merged.
 | `ch21-s09` | 21.9 Release day, end to end | `feat(charging): idle fee cap per tariff`, `CHANGELOG.md`, tag `v1.0.0`, the prod overlay at 1.0.0 |
 | `ch21-s10` | 21.10 Upgrading the platform: Akka.NET 1.5 to 1.6 | On branch `upgrade/akka-1.6` only: Akka.NET 1.6.0-beta5, pinned serializer bindings, `docs/upgrade-akka-1.6.md` |
 
+### Course interludes
+
+The course interludes' code is standalone, in its own folder under `learn/`, with one tag per interlude, committed after `main`'s last section tag.
+
+| Tag | Interlude | What it adds |
+|---|---|---|
+| `int-a` | Interlude A. Your First .NET MAUI App | `learn/IntA.DriverPrototype`: a code-behind driver prototype, lifecycle logging, XAML layout tests |
+| `int-b` | Interlude B. Telemetry from Day One | `learn/IntB.Telemetry`: an AppHost, ServiceDefaults and a charger-status API with `[LoggerMessage]` logs, a span, the `ohmline.sessions.started` counter, `/alive` and `/health` |
+| `int-c` | Interlude C. MVVM, Binding and Navigation | `learn/IntC.DriverMvvm`: view models with CommunityToolkit.Mvvm, compiled bindings, Shell routes, view-model tests |
+| `int-d` | Interlude D. Containers and the Cloud | `learn/IntD.Cloud`: a containerized API with probes and a Key Vault setting, kustomize manifests for AKS, KQL queries |
+| `int-e` | Interlude E. The App Meets the Server | `learn/IntE.DriverConnected`: a typed HTTP client with an error union, connectivity and location ports, a SQLite cache with a migration |
+| `int-f` | Interlude F. Shipping It | `learn/IntF.Shipping`: release signing from environment variables, MinVer to Android `versionCode`, R8 |
+
 ## Licence and disclaimers
 
 The code and documents are released under the [MIT licence](LICENSE).
