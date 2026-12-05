@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The charger status service through HTTP, in memory: its counter read with
+    MetricCollector<T>, its logs with FakeLogger, and its health endpoints (Interlude B).
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../IntB.ChargerApi/IntB.ChargerApi.csproj" />
+  </ItemGroup>
+
+</Project>

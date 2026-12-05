@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="IntB.AppHost/IntB.AppHost.csproj" />
+  <Project Path="IntB.ChargerApi.Tests/IntB.ChargerApi.Tests.csproj" />
+  <Project Path="IntB.ChargerApi/IntB.ChargerApi.csproj" />
+  <Project Path="IntB.ServiceDefaults/IntB.ServiceDefaults.csproj" />
+</Solution>
