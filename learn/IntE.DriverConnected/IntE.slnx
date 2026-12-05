@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="IntE.DriverConnected.Core/IntE.DriverConnected.Core.csproj" />
+  <Project Path="IntE.DriverConnected.Core.Tests/IntE.DriverConnected.Core.Tests.csproj" />
+  <Project Path="IntE.DriverConnected.App/IntE.DriverConnected.App.csproj" />
+</Solution>
