@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The core's tests: a fake HttpMessageHandler plays the server, fakes play the phone. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../IntE.DriverConnected.Core/IntE.DriverConnected.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The driver prototype's MAUI head for Interlude E: one page, the wiring, and the adapters
+    from MAUI's connectivity, geolocation, permissions and compass to the core's ports. It
+    needs the maui-android workload, so it builds with IntE.slnx, never with Ohmline.slnx.
+  -->
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>IntE.DriverConnected.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ApplicationTitle>Ohmline prototype</ApplicationTitle>
+    <ApplicationId>example.ohmline.driverprototype</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- API 24 is the oldest Android that .NET 11 supports. -->
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../IntE.DriverConnected.Core/IntE.DriverConnected.Core.csproj" />
+  </ItemGroup>
+
+</Project>

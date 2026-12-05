@@ -1,0 +1,10 @@
+<Project>
+  <!-- The root pins every version the sample uses; this file adds only what Interlude E needs
+       and the root does not pin. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <!-- IHttpClientFactory and typed clients (section E.1). -->
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
+  </ItemGroup>
+</Project>

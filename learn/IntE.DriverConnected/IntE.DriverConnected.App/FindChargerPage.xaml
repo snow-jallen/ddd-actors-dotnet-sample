@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Find a charger: compiled bindings to the core's view model (Interlude C). -->
+<ContentPage
+  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+  xmlns:vm="clr-namespace:IntE.DriverConnected.Core.FindCharger;assembly=IntE.DriverConnected.Core"
+  x:Class="IntE.DriverConnected.App.FindChargerPage"
+  x:DataType="vm:FindChargerViewModel"
+  Title="Find a charger">
+  <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="8">
+    <Label Text="{Binding Banner}" />
+    <Button Grid.Row="1"
+            Text="Use my location"
+            IsVisible="{Binding NeedsLocation}"
+            Command="{Binding AllowLocationCommand}" />
+    <Label Grid.Row="2" Text="{Binding Pointer}" FontAttributes="Bold" />
+    <RefreshView Grid.Row="3"
+                 IsRefreshing="{Binding IsRefreshing}"
+                 Command="{Binding RefreshCommand}">
+      <CollectionView x:Name="List" ItemsSource="{Binding Chargers}">
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="vm:NearbyCharger">
+            <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+              <VerticalStackLayout>
+                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                <Label Text="{Binding Availability}" />
+                <Label Text="{Binding Distance}" />
+              </VerticalStackLayout>
+              <Button Grid.Column="1"
+                      Text="{Binding FavouriteMark}"
+                      Command="{Binding BindingContext.ToggleFavouriteCommand,
+                                Source={x:Reference List}, x:DataType=CollectionView}"
+                      CommandParameter="{Binding .}" />
+            </Grid>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+    </RefreshView>
+  </Grid>
+</ContentPage>
