@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Ohmline's charger status service in miniature (Interlude B): GET /chargers/{id} and
+    POST /chargers/{id}/sessions, with structured logs, one span, one counter and two health
+    endpoints. No actors and no database: the telemetry is the point.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="../IntB.ServiceDefaults/IntB.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
