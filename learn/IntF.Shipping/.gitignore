@@ -1,0 +1,6 @@
+# Signing material never enters the repo (Interlude F, section F.2). The keystore lives outside
+# the clone; these lines catch the one that someone copies here by mistake.
+*.keystore
+*.jks
+*.p12
+*.pass
