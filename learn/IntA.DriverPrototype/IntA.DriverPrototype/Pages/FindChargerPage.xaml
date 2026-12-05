@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="IntA.DriverPrototype.Pages.FindChargerPage"
+             Title="Find a charger">
+
+  <!-- Paper sketch, top to bottom: heading, a filter, the list, where the data came from. -->
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Padding="16">
+
+    <Label Text="Chargers near you"
+           Style="{StaticResource Headline}"
+           SemanticProperties.HeadingLevel="Level1" />
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <Label Text="Only chargers with a free connector"
+             VerticalOptions="Center" />
+      <Switch x:Name="OnlyFree"
+              Grid.Column="1"
+              Toggled="OnOnlyFreeToggled"
+              SemanticProperties.Description="Only chargers with a free connector" />
+    </Grid>
+
+    <ScrollView Grid.Row="2">
+      <VerticalStackLayout x:Name="ChargerList" Spacing="12" />
+    </ScrollView>
+
+    <Label Grid.Row="3"
+           Text="Prototype data: these chargers are not live."
+           Style="{StaticResource Caption}" />
+  </Grid>
+
+</ContentPage>

@@ -1,0 +1,9 @@
+<Project>
+  <!-- The root pins every shared package; this adds only what the root does not pin. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <!-- The head only. On Android, console output goes to logcat (section A.3). -->
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+  </ItemGroup>
+</Project>

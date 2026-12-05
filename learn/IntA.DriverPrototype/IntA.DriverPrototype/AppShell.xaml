@@ -1,0 +1,11 @@
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:IntA.DriverPrototype.Pages"
+       x:Class="IntA.DriverPrototype.AppShell"
+       Title="Ohmline prototype">
+
+  <ShellContent Title="Find a charger"
+                ContentTemplate="{DataTemplate pages:FindChargerPage}"
+                Route="find" />
+
+</Shell>

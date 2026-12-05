@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="IntA.DriverPrototype.Core/IntA.DriverPrototype.Core.csproj" />
+  <Project Path="IntA.DriverPrototype.Tests/IntA.DriverPrototype.Tests.csproj" />
+  <Project Path="IntA.DriverPrototype/IntA.DriverPrototype.csproj" />
+</Solution>
