@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The driver prototype's logic: plain net11.0, no MAUI, so it builds and tests on any machine
+    with the .NET SDK (the split of section 19.4). The head references it.
+  -->
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+</Project>

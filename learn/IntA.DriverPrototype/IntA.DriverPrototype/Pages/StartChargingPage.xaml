@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="IntA.DriverPrototype.Pages.StartChargingPage"
+             Title="Start charging">
+
+  <!-- The form scrolls; the start button stays at the bottom, where a thumb reaches it. -->
+  <Grid RowDefinitions="*,Auto" Padding="16" RowSpacing="12">
+    <ScrollView>
+      <VerticalStackLayout Spacing="8">
+        <Label x:Name="ChargerName"
+               Style="{StaticResource Headline}"
+               SemanticProperties.HeadingLevel="Level1" />
+
+        <Label Text="Connector" Style="{StaticResource FieldLabel}" />
+        <Picker x:Name="ConnectorPicker"
+                Title="Choose a connector"
+                SemanticProperties.Description="Connector" />
+
+        <Label Text="Spend cap (USD)" Style="{StaticResource FieldLabel}" />
+        <!-- No SemanticProperties.Description on an Entry: on Android it stops TalkBack's
+             editing actions. TalkBack reads the placeholder instead. -->
+        <Entry x:Name="SpendCapEntry"
+               Keyboard="Numeric"
+               Placeholder="Spend cap in US dollars, such as 40" />
+        <Label x:Name="SpendCapError" Style="{StaticResource ErrorText}" IsVisible="False" />
+      </VerticalStackLayout>
+    </ScrollView>
+
+    <Button Grid.Row="1"
+            Text="Start charging"
+            Clicked="OnStartClicked" />
+  </Grid>
+
+</ContentPage>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../IntA.DriverPrototype.Core/IntA.DriverPrototype.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The usability checks read the head's XAML as text: no MAUI workload needed to run them. -->
+  <PropertyGroup>
+    <HeadDir>../IntA.DriverPrototype/</HeadDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(HeadDir)**/*.xaml"
+          Exclude="$(HeadDir)bin/**;$(HeadDir)obj/**;$(HeadDir)Platforms/**"
+          LinkBase="Xaml"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

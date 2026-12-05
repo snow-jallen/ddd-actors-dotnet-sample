@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    The head's own build settings, as in mobile/Directory.Build.props (section 19.4). MSBuild uses
+    only the nearest Directory.Build.props, so import learn's, which imports the root one: Nullable,
+    warnings as errors and central package management apply to the head too.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)../../Directory.Build.props" />
+
+  <PropertyGroup>
+    <!-- The root sets net11.0 for every project; the head sets its own TargetFrameworks. -->
+    <TargetFramework></TargetFramework>
+    <!-- Off for the same reason as in mobile/Directory.Build.props: switching tags can leave
+         stale generated code behind. Classic XAML hot reload still works. -->
+    <EnableMauiIncrementalHotReload>false</EnableMauiIncrementalHotReload>
+  </PropertyGroup>
+</Project>
