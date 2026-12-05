@@ -1,0 +1,49 @@
+# The charger status API (Interlude D). Two replicas, so a rolling update or a failed pod leaves
+# one serving; Kubernetes replaces a pod that dies or fails its liveness probe.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intd-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: intd-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: intd-api
+    spec:
+      serviceAccountName: intd-api
+      securityContext:
+        runAsNonRoot: true # The image runs as UID 1654 (section 21.5).
+      containers:
+        - name: api
+          image: ohmline/intd-api:0.0.0 # The overlay names the registry and the tag.
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: { fieldPath: metadata.name }
+            - name: OTEL_SERVICE_NAME
+              value: intd-api
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: service.instance.id=$(POD_NAME)
+            - name: Logging__Console__FormatterName
+              value: json # One JSON object per line on stdout, for Container Insights (D.8).
+          # Live: the process answers, nothing else; a failure restarts the container.
+          livenessProbe:
+            httpGet: { path: /alive, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          # Ready: it can do its work; a failure only takes the pod out of the Service.
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 2
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false

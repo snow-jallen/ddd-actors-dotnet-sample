@@ -1,0 +1,11 @@
+# The charger status API on any Kubernetes (Interlude D): nothing here names a cloud. An overlay
+# sets the namespace, the image and whatever its platform needs (overlays/aks).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: ohmline
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
