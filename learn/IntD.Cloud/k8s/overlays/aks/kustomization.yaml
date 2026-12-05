@@ -1,0 +1,35 @@
+# The API on AKS (Interlude D): only what Azure needs. Replace the three placeholders with your
+# own registry, vault and managed identity's client id. None of them is a secret.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ohmline
+resources:
+  - namespace.yaml
+  - ../../base
+images:
+  - name: ohmline/intd-api
+    newName: ohmlineacr.azurecr.io/ohmline/intd-api # placeholder: your registry
+    newTag: 0.0.0-replace-me # the tag dotnet publish printed; never latest
+configMapGenerator:
+  - name: intd-api-settings
+    literals:
+      - KeyVault__Uri=https://ohmline-kv.vault.azure.net/ # placeholder: your vault
+patches:
+  # Workload identity (section D.6): the service account names the managed identity ...
+  - target: { kind: ServiceAccount, name: intd-api }
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          azure.workload.identity/client-id: 00000000-0000-0000-0000-000000000000
+  # ... and the pods opt in, so the webhook injects the token and AZURE_* variables.
+  - target: { kind: Deployment, name: intd-api }
+    patch: |-
+      - op: add
+        path: /spec/template/metadata/labels/azure.workload.identity~1use
+        value: "true"
+      - op: add
+        path: /spec/template/spec/containers/0/envFrom
+        value:
+          - configMapRef:
+              name: intd-api-settings

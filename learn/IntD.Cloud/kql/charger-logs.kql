@@ -1,0 +1,7 @@
+// The same log lines, as Container Insights collected them from stdout (section D.8). The
+// JSON console formatter makes LogMessage an object, so its fields need no parsing.
+ContainerLogV2
+| where TimeGenerated > ago(30m) and PodNamespace == "ohmline"
+| where tostring(LogMessage.Category) == "IntD.Api.Chargers"
+| project TimeGenerated, PodName, ChargePointId = tostring(LogMessage.State.ChargePointId),
+    Message = tostring(LogMessage.Message)

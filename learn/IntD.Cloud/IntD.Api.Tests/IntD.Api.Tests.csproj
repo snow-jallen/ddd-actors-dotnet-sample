@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../IntD.Api/IntD.Api.csproj" />
+  </ItemGroup>
+
+</Project>

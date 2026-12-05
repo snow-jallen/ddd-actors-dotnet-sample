@@ -1,0 +1,13 @@
+# One stable name and virtual IP for the API's pods, inside the cluster: http://intd-api. Only
+# ready pods receive its traffic. ClusterIP, so nothing outside the cluster reaches it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: intd-api
+spec:
+  selector:
+    app.kubernetes.io/name: intd-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

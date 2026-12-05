@@ -1,0 +1,7 @@
+// Application Insights' requests, as the API's OpenTelemetry traces sent them (section D.8).
+// AppRoleName is OTEL_SERVICE_NAME; AppRoleInstance is service.instance.id, the pod's name.
+AppRequests
+| where TimeGenerated > ago(30m) and AppRoleName == "intd-api"
+| summarize requests = count(), p95_ms = percentile(DurationMs, 95)
+    by Name, ResultCode, AppRoleInstance
+| order by requests desc

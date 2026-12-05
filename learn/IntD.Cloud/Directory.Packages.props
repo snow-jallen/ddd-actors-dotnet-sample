@@ -1,0 +1,13 @@
+<Project>
+  <!-- The root's pins, plus the Azure SDK packages only Interlude D uses (learn/IntD.Cloud). -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup Label="Azure">
+    <!-- Key Vault's secrets as an IConfiguration source (section D.7). -->
+    <PackageVersion Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.5.2" />
+    <!-- DefaultAzureCredential: workload identity on AKS, az login on a laptop (D.6). -->
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+    <!-- One more exporter for the same OpenTelemetry pipeline: Application Insights (D.8). -->
+    <PackageVersion Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
+  </ItemGroup>
+</Project>
