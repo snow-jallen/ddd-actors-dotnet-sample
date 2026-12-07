@@ -65,25 +65,35 @@ kubectl create namespace $NS
 | Role | Can | Used by |
 |---|---|---|
 | your server's admin | `CREATEDB`, `CREATEROLE` (on Azure Database for PostgreSQL, the admin you created the server with) | you, once, below |
-| `ohmline_owner`, `billing_owner` | log in; create its database; change its schema | the migrator job (`ohmline-db-owner`) |
+| `ohmline_owner`, `billing_owner` | log in; own its database and change its schema | the migrator job (`ohmline-db-owner`) |
 | `ohmline_app`, `billing_app` | not log in; read and write rows | group roles the migrator grants to on every run |
 | `ohmline_node`, `billing_svc` | log in as a member of the group role | the node and gateway, and Billing (`ohmline-db`) |
 
-As the admin, before the first deploy:
+As the admin, before the first deploy, in `psql` connected to the `postgres` database:
 
 ```sql
-CREATE ROLE ohmline_owner LOGIN CREATEDB PASSWORD '...';
-CREATE ROLE billing_owner LOGIN CREATEDB PASSWORD '...';
+CREATE ROLE ohmline_owner LOGIN PASSWORD '...';
+CREATE ROLE billing_owner LOGIN PASSWORD '...';
+-- PostgreSQL 16 and later: only a member of a role may give it a database.
+GRANT ohmline_owner, billing_owner TO CURRENT_USER;
+CREATE DATABASE ohmline OWNER ohmline_owner;
+CREATE DATABASE billing OWNER billing_owner;
 -- The grants script would create the group roles itself, but only a role with CREATEROLE may;
 -- creating them here keeps that privilege away from the owners and lets the logins join them.
 CREATE ROLE ohmline_app NOLOGIN;
 CREATE ROLE billing_app NOLOGIN;
 CREATE ROLE ohmline_node LOGIN PASSWORD '...' IN ROLE ohmline_app;
 CREATE ROLE billing_svc LOGIN PASSWORD '...' IN ROLE billing_app;
+-- Each database's public schema, where DbUp keeps schemaversions and the node its journal,
+-- must belong to the database's owner. Azure leaves it with azure_pg_admin, and the migrator
+-- then fails with 42501, permission denied for schema public.
+\connect ohmline
+ALTER SCHEMA public OWNER TO ohmline_owner;
+\connect billing
+ALTER SCHEMA public OWNER TO billing_owner;
 ```
 
-The migrator creates the `ohmline` and `billing` databases on its first run, owned by their
-owner roles, then applies the scripts and the grants. The group roles cannot log in, so a
+The migrator applies the scripts and then the grants. The group roles cannot log in, so a
 connection string must name `ohmline_node` or `billing_svc`, never `ohmline_app` or
 `billing_app`:
 
@@ -115,5 +125,7 @@ password or the wrong user in `ohmline-db`.
 
 Both overlays render with `kubectl kustomize` (kubectl v1.34.1) and validate with
 `kubeconform -strict` against Kubernetes 1.34. The dev and prod overlays were applied to a
-three-node AKS cluster (Kubernetes 1.36.5, `Standard_D2s_v5`) in December 2026; the prod overlay
-formed a five-member cluster.
+three-node AKS cluster (Kubernetes 1.36.5, `Standard_D2s_v5`) in December 2026, with the
+published 1.0.0 images and Azure Database for PostgreSQL 18 set up as above: the prod overlay
+formed a five-member cluster and served the API, and the application logins were refused
+`CREATE TABLE`.
