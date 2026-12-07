@@ -167,4 +167,4 @@ jobs:
           OWNER: ${{ github.repository_owner }}
         run: >-
           dotnet publish ${{ matrix.project }} -c Release -t:PublishContainer
-          -p:ContainerRegistry=ghcr.io -p:ContainerRepository="${OWNER,,}/${{ matrix.image }}"
+          -p:ContainerRegistry=ghcr.io -p:ContainerRepository="${OWNER,,}/ohmline/${{ matrix.image }}"

@@ -6,6 +6,16 @@ kind: Kustomization
 namespace: ohmline-dev
 resources:
   - ../../base
+# The newest published release; the base still names 0.9.0, the release before it.
+images:
+  - name: ghcr.io/snowse/ohmline/node
+    newTag: 1.0.0
+  - name: ghcr.io/snowse/ohmline/gateway
+    newTag: 1.0.0
+  - name: ghcr.io/snowse/ohmline/billing
+    newTag: 1.0.0
+  - name: ghcr.io/snowse/ohmline/migrator
+    newTag: 1.0.0
 replicas:
   - name: node
     count: 1

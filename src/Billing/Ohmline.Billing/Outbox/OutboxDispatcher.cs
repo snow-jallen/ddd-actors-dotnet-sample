@@ -28,7 +28,10 @@ public sealed class OutboxDispatcher(
                     continue;
                 }
             }
-            catch (Exception failure) when (!stoppingToken.IsCancellationRequested)
+            // Only the cancellation that stops the host ends the loop. A database error that
+            // happens to land during shutdown is logged, not thrown out of the host's StopAsync.
+            catch (Exception failure)
+                when (failure is not OperationCanceledException || !stoppingToken.IsCancellationRequested)
             {
                 log.LogWarning(failure, "Dispatching Billing's outbox failed; trying again");
             }

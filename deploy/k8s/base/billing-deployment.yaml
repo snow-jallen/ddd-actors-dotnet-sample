@@ -19,7 +19,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: billing
-          image: ghcr.io/ohmline/billing:0.9.0
+          image: ghcr.io/snowse/ohmline/billing:0.9.0
           ports:
             - { name: http, containerPort: 8080 }
           envFrom:

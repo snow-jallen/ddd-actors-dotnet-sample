@@ -1,20 +1,21 @@
 # Production (section 21.6). The image tags are the only lines a release changes: once its
 # images are published, a commit sets them to its version (section 21.9), with
-#   kustomize edit set image ghcr.io/ohmline/node:X.Y.Z
-# and the same for gateway, billing and migrator. Never latest.
+#   kustomize edit set image ghcr.io/snowse/ohmline/node:X.Y.Z
+# and the same for gateway, billing and migrator. Never latest. To run images you built and
+# pushed yourself, change each name's newName as well (README.md, "Images").
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: ohmline
 resources:
   - ../../base
 images:
-  - name: ghcr.io/ohmline/node
+  - name: ghcr.io/snowse/ohmline/node
     newTag: 1.0.0
-  - name: ghcr.io/ohmline/gateway
+  - name: ghcr.io/snowse/ohmline/gateway
     newTag: 1.0.0
-  - name: ghcr.io/ohmline/billing
+  - name: ghcr.io/snowse/ohmline/billing
     newTag: 1.0.0
-  - name: ghcr.io/ohmline/migrator
+  - name: ghcr.io/snowse/ohmline/migrator
     newTag: 1.0.0
 replicas:
   - name: node
